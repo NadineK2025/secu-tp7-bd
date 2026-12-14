@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+     index.html : page principale de la mini-appli (Exo 16)
+     Page statique : les données sont chargées depuis la base
+     via dataJson.php?raw=1 (fetch), puis le tableau est construit
+     en JavaScript. Ouvrir via http://localhost/... (Wamp), pas en file://
+     ========================================================== -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion Persons</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <!-- Zone d'erreur (cachée tant qu'il n'y a pas de problème) -->
+    <div class="erreur" id="erreur" hidden></div>
+
+    <!-- Tableau des personnes -->
+    <table class="persons" id="tablePersons">
+        <thead>
+            <tr><th>N°</th><th>Nom</th><th>Prénom</th><th>Points</th></tr>
+        </thead>
+        <tbody id="corpsTableau"></tbody>
+    </table>
+
+    <!-- Pied : nombre de lignes et total des points -->
+    <div class="pied">
+        <span id="nbLignes">0 ligne(s)</span>
+        <span id="totalPoints">Total point(s)= 0</span>
+    </div>
+
+    <!-- Boutons de navigation (schéma de l'exercice 16) -->
+    <div class="actions">
+        <a class="btn btn-console"   href="dataJson.php">Console Tableau</a>
+        <a class="btn btn-supprimer" href="formDelete.php">Supprimer</a>
+        <a class="btn btn-modifier"  href="formUpdate.php">Modifier</a>
+        <a class="btn btn-ajouter"   href="formAdd.php">Ajouter</a>
+    </div>
+</div>
+
+<script>
+    // Affiche un message d'erreur dans la zone prévue
+    function afficherErreur(message) {
+        var zone = document.getElementById("erreur");
+        zone.textContent = message;   // textContent : pas d'injection de HTML
+        zone.hidden = false;
+    }
+
+    // Construit le tableau à partir du tableau d'objets JSON reçu
+    function remplirTableau(persons) {
+        var corps = document.getElementById("corpsTableau");
+        var total = 0;
+        corps.innerHTML = "";
+
+        if (persons.length === 0) {
+            var vide = document.createElement("tr");
+            vide.innerHTML = '<td colspan="4" class="vide">Aucune personne. Utilisez « Ajouter » pour en créer une.</td>';
+            corps.appendChild(vide);
+        }
+
+        persons.forEach(function (p) {
+            var tr = document.createElement("tr");
+            // Une cellule par colonne, remplie avec textContent (sécurisé)
+            [p.id, p.nom, p.prenom, p.points].forEach(function (valeur) {
+                var td = document.createElement("td");
+                td.textContent = (valeur === null) ? "" : valeur;
+                tr.appendChild(td);
+            });
+            corps.appendChild(tr);
+            total += Number(p.points) || 0;   // cumul des points
+        });
+
+        document.getElementById("nbLignes").textContent = persons.length + " ligne(s)";
+        document.getElementById("totalPoints").textContent =
+            "Total point(s)= " + Math.round(total * 100) / 100;
+    }
+
+    // Chargement des données depuis la base (JSON brut renvoyé par dataJson.php)
+    fetch("dataJson.php?raw=1")
+        .then(function (reponse) { return reponse.json(); })
+        .then(function (donnees) {
+            if (donnees.erreur) { afficherErreur(donnees.erreur); return; }
+            remplirTableau(donnees);
+        })
+        .catch(function () {
+            afficherErreur("Impossible de charger les données. Vérifiez que Wamp/MySQL sont démarrés et que la page est ouverte via http://localhost/.");
+        });
+</script>
+</body>
+</html>

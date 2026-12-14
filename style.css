@@ -1,0 +1,109 @@
+/* ==========================================================
+   style.css : feuille de style commune à toute la mini-appli
+   (index.php, formAdd/Update/Delete.php, dataJson.php)
+   ========================================================== */
+
+/* Réinitialisation de base et police */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 40px 16px;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    color: #222;
+    background: #f4f6f8;
+}
+
+/* Conteneur central de type "carte" */
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ddd;
+}
+.container.etroit { max-width: 420px; padding: 24px; }
+
+/* ---------- Tableau des personnes ---------- */
+table.persons { width: 100%; border-collapse: collapse; }
+table.persons th {
+    background: #007bc0;          /* bleu de l'en-tête */
+    color: #fff;
+    text-align: center;
+    padding: 12px 10px;
+}
+table.persons td { padding: 12px 10px; border-bottom: 1px solid #e3e3e3; }
+table.persons td:first-child,
+table.persons td:last-child  { text-align: center; }
+.vide { text-align: center; color: #777; padding: 20px; }
+
+/* ---------- Pied du tableau : nb de lignes et total ---------- */
+.pied {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 10px;
+    background: #efefef;
+}
+
+/* ---------- Barre de boutons ---------- */
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 10px;
+}
+.btn {
+    display: inline-block;
+    padding: 7px 10px;
+    border: none;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:focus-visible { outline: 3px solid #222; outline-offset: 2px; }
+.btn-console   { background: #bf9000; }
+.btn-supprimer { background: #ff0000; }
+.btn-modifier  { background: #000; }
+.btn-ajouter   { background: #00b300; }
+.btn-annuler   { background: #6b7280; }
+.btn-retour    { background: #007bc0; }
+
+/* ---------- Formulaires ---------- */
+form p { margin: 0 0 16px; }
+form label { display: inline-block; min-width: 70px; }
+form input[type="text"],
+form input[type="number"] {
+    width: 240px;
+    max-width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #999;
+    font-size: 15px;
+}
+.boutons-form { display: flex; gap: 8px; margin-top: 8px; }
+
+/* ---------- Messages d'erreur ---------- */
+.erreur {
+    margin: 16px;
+    padding: 10px 14px;
+    background: #fdecea;
+    border: 1px solid #f5c2bd;
+    color: #8a1c12;
+}
+
+/* ---------- Page JSON (Console Tableau) ---------- */
+pre.json {
+    margin: 0;
+    padding: 16px;
+    overflow-x: auto;      /* le JSON long défile dans son cadre */
+    background: #1e1e1e;
+    color: #d4d4d4;
+    font-size: 13px;
+}
+h1.titre { margin: 0; padding: 16px; font-size: 20px; }
+
+@media (max-width: 520px) {
+    .actions { flex-wrap: wrap; }
+    form label { display: block; margin-bottom: 4px; }
+}
